@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRASH Talk — FLOSSK</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root {
+    --orange: #F5820A;
+    --ink: #141414;
+    --ink-soft: rgba(20,20,20,0.74);
+  }
+  html, body { background: var(--orange); }
+  .reveal { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+
+  /* Content slides: reveal handles vertical centering */
+  .reveal section.content { text-align: left; padding: 0 8%; box-sizing: border-box; }
+  .reveal h1, .reveal h2, .reveal h3 { color: var(--ink); font-weight: 800; text-transform: none; letter-spacing: -0.025em; line-height: 1.04; }
+  .reveal h2 { font-size: 1.85em; letter-spacing: -0.02em; }
+  .reveal .point-num { color: var(--ink); font-weight: 800; font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35em; display: block; opacity: 0.65; }
+  .reveal .big { font-size: 2em; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+  .reveal .sub { color: var(--ink-soft); font-size: 0.92em; margin-top: 0.6em; line-height: 1.45; max-width: 20em; }
+  .reveal .center { text-align: center; }
+  .reveal section.content.center { text-align: center; padding: 0 10%; }
+  .reveal .chips { margin-top: 1em; }
+  .reveal .chip { display: inline-block; background: var(--ink); color: var(--orange); border-radius: 999px; padding: 0.22em 0.85em; font-size: 0.46em; margin: 0.18em 0.22em 0.18em 0; font-weight: 700; letter-spacing: 0.01em; }
+  .reveal .cue { color: var(--ink-soft); font-size: 0.52em; margin-top: 1.2em; border-left: 4px solid var(--ink); padding-left: 0.8em; line-height: 1.4; max-width: 38em; }
+  .reveal .cue b { color: var(--ink); }
+  .reveal .footer { color: var(--ink); font-size: 0.5em; opacity: 0.8; }
+  .reveal a { color: var(--ink); text-decoration: underline; }
+
+  /* Title card — absolutely positioned to match the brand mockup */
+  .reveal section.titlecard { padding: 0; }
+  .reveal .titlewrap { position: relative; width: 100%; height: 920px; }
+  .reveal .titlewrap .title { position: absolute; left: 5%; top: 4%; font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; margin: 0; }
+  .reveal .titlewrap .lede { position: absolute; left: 5%; top: 33%; font-size: 76px; font-weight: 400; line-height: 1.14; letter-spacing: -0.01em; margin: 0; max-width: 62%; }
+  .reveal .titlewrap .byline { position: absolute; left: 5%; bottom: 4%; font-size: 26px; font-weight: 400; margin: 0; }
+  .reveal .titlewrap .logo { position: absolute; right: 5%; bottom: 9%; width: 41%; }
+
+  /* Close card */
+  .reveal .close-logo { width: 26%; margin: 1.2em auto 0; display: block; }
+
+  /* Slide number — tiny, bottom-right, hidden on the title slide */
+  .reveal .slide-number { background: none; color: rgba(20,20,20,0.5); font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; right: 18px; bottom: 14px; }
+  .reveal .slide-number a { color: inherit; }
+  .reveal .slide-number.hide-num { display: none !important; }
+
+  /* Point 1 — system map reveal (cropped -> full) */
+  .reveal section.mapslide { padding: 0; }
+  .reveal .map-stage { position: relative; width: 100%; height: 960px; overflow: hidden; }
+  .reveal .map-full { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; object-fit: contain; background: #B6F000; opacity: 0; }
+  .reveal section.present .map-full { animation: mapReveal 0.8s ease 1s forwards; }
+  @keyframes mapReveal { from { opacity: 0; } to { opacity: 1; } }
+  .reveal .map-crop { position: absolute; inset: 7%; background: url('images/k-wall.jpeg') 43% 41% / 340% no-repeat; border-radius: 14px; box-shadow: 0 16px 44px rgba(0,0,0,0.22); }
+  .reveal .sysmap-img { position: absolute; inset: 4%; width: 92%; height: 92%; max-width: none; max-height: none; margin: 0; object-fit: contain; border-radius: 14px; box-shadow: 0 16px 44px rgba(0,0,0,0.28); }
+  .reveal .map-link { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); z-index: 6; display: inline-flex; align-items: center; gap: 0.45em; background: #141414; color: #fff; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; padding: 14px 30px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  .reveal .map-link:hover { background: #000; }
+  .reveal .slide-tag { position: absolute; top: 4%; left: 3.5%; z-index: 6; background: #141414; color: #fff; font-weight: 700; font-size: 24px; letter-spacing: -0.015em; padding: 9px 20px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+
+  /* Satellite console (Point 2 — Mirash monitor) */
+  .reveal .sat-console { position: absolute; top: 9%; left: 3.5%; right: 3.5%; bottom: 4%; box-sizing: border-box; background: #0b1922; border: 1px solid #1d3946; border-radius: 16px; box-shadow: 0 20px 55px rgba(0,0,0,0.4); padding: 22px 28px; display: flex; flex-direction: column; font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #cfe3ea; }
+  .reveal .sat-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1d3946; padding-bottom: 14px; }
+  .reveal .sat-title { font-size: 22px; font-weight: 700; letter-spacing: 0.05em; color: #eaf4f7; display: flex; align-items: center; gap: 0.6em; }
+  .reveal .sat-dot { width: 12px; height: 12px; border-radius: 50%; background: #57e0aa; box-shadow: 0 0 12px #57e0aa; }
+  .reveal .sat-live { font-size: 14px; letter-spacing: 0.16em; color: #57e0aa; }
+  .reveal .sat-body { display: flex; gap: 28px; flex: 1; min-height: 0; padding-top: 18px; }
+  .reveal .sat-main { flex: 1 1 58%; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+  .reveal .sat-gif { flex: 1; min-height: 0; width: 100%; height: 0; object-fit: contain; border: 1px solid #21404e; border-radius: 10px; margin: 0; max-width: none; max-height: none; }
+  .reveal .sat-caption { font-size: 13px; letter-spacing: 0.1em; color: #7fa6b3; text-align: center; }
+  .reveal .sat-side { flex: 0 0 34%; display: flex; flex-direction: column; min-height: 0; }
+  .reveal .sat-side-label { font-size: 12px; letter-spacing: 0.18em; color: #5f8593; margin-bottom: 9px; }
+  .reveal .sat-thumbs { display: flex; gap: 9px; }
+  .reveal .sat-thumb { flex: 1; min-width: 0; background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; display: block; }
+  .reveal .sat-thumb img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 7px; border: 1px solid #21404e; display: block; max-width: none; max-height: none; margin: 0; transition: border-color .15s, box-shadow .15s; }
+  .reveal .sat-thumb span { display: block; font-size: 11px; letter-spacing: 0.1em; color: #7fa6b3; text-align: center; margin-top: 5px; transition: color .15s; }
+  .reveal .sat-thumb:hover img { border-color: #57e0aa; }
+  .reveal .sat-thumb.is-active img { border-color: #57e0aa; box-shadow: 0 0 0 1px #57e0aa; }
+  .reveal .sat-thumb.is-active span { color: #57e0aa; }
+  .reveal .sat-meta { margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .reveal .sat-meta dt { font-size: 11px; letter-spacing: 0.12em; color: #5f8593; margin-bottom: 2px; }
+  .reveal .sat-meta dd { margin: 0; font-size: 16px; font-weight: 600; color: #dceaef; }
+  .reveal .sat-stats { margin-top: auto; display: flex; gap: 22px; border-top: 1px solid #1d3946; padding-top: 16px; }
+  .reveal .sat-stat b { font-size: 30px; line-height: 1; color: #57e0aa; display: block; }
+  .reveal .sat-stat span { font-size: 12px; letter-spacing: 0.05em; color: #7fa6b3; }
+
+  /* Point 3 — dossier / enrichment infographics (grey) */
+  .reveal section.infoslide { padding: 0; }
+  .reveal .info-wrap { position: absolute; inset: 0; box-sizing: border-box; padding: 8.5% 4.5% 4%; display: flex; flex-direction: column; }
+  .reveal .info-pipe { display: flex; align-items: stretch; justify-content: center; gap: 12px; margin-bottom: 22px; }
+  .reveal .info-stage { background: #1c1c1e; color: #fff; border-radius: 10px; padding: 11px 20px; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .reveal .info-stage.mid { background: #F5820A; color: #141414; }
+  .reveal .info-stage small { font-weight: 600; font-size: 12.5px; opacity: 0.78; margin-top: 3px; letter-spacing: 0; }
+  .reveal .info-arrow { display: flex; align-items: center; color: #6a6a6a; font-size: 26px; font-weight: 800; }
+  .reveal .info-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 15px; }
+  .reveal .info-grid.cols3 { grid-template-columns: repeat(3, 1fr); }
+  .reveal .info-card { background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: 0 6px 16px rgba(0,0,0,0.14); display: flex; flex-direction: column; text-align: left; }
+  .reveal .info-card h4 { margin: 0; font-size: 20px; font-weight: 800; color: #1c1c1e; letter-spacing: -0.015em; line-height: 1.1; }
+  .reveal .info-card .info-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; margin: 7px 0; }
+  .reveal .info-card .info-desc { margin: 0; font-size: 14px; line-height: 1.32; color: #555; }
+  .reveal .info-card .info-next { margin: 0; font-size: 12.5px; line-height: 1.3; font-weight: 700; color: #c2670a; }
+  .reveal .info-card .info-next span { color: #b0b0b0; font-weight: 800; letter-spacing: 0.06em; }
+  .reveal .info-card .info-metric { padding-top: 9px; border-top: 1px solid #ededed; }
+  .reveal .info-card .info-metric b { color: #F5820A; font-size: 24px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .reveal .info-card .info-metric span { font-size: 13px; color: #888; margin-left: 6px; }
+  .reveal .info-card .info-tag { padding-top: 9px; border-top: 1px solid #ededed; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #F5820A; }
+  .reveal .info-foot { margin-top: 18px; text-align: center; font-size: 17px; color: #2a2a2a; font-weight: 600; letter-spacing: -0.01em; }
+  .reveal .enr-thumb { width: 100%; height: 132px; object-fit: cover; object-position: top center; border-radius: 7px; border: 1px solid #e3e3e3; display: block; margin: 9px 0 0; max-width: none; max-height: none; }
+
+  /* Closing slide — recap points + Framework diagram */
+  .reveal .map-stage > .lh-points { position: absolute; left: 5%; top: 50%; transform: translateY(-50%); max-width: 42%; text-align: left; }
+  .reveal .fw { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); width: 44%; box-sizing: border-box; }
+  .reveal .fw-title { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #141414; margin: 0 0 16px; }
+  .reveal .fw-box { background: #141414; color: #fff; border-radius: 12px; padding: 13px 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.012em; }
+  .reveal .fw-box small { display: block; font-size: 13px; font-weight: 600; opacity: 0.72; margin-top: 3px; letter-spacing: 0; }
+  .reveal .fw-box.accent { background: #fff; color: #141414; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+  .reveal .fw-arrow { text-align: center; color: #141414; font-size: 22px; line-height: 1; margin: 7px 0; opacity: 0.55; }
+  .reveal .fw-foot { margin-top: 14px; font-size: 16px; font-weight: 700; color: #141414; }
+  .reveal .fw-sources { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .reveal .fw-chip { background: #141414; color: #fff; border-radius: 7px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .reveal .fw-row { display: flex; gap: 8px; align-items: stretch; }
+  .reveal .fw-repo { flex: 1; background: #141414; color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 23px; font-weight: 800; letter-spacing: -0.015em; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .reveal .fw-claude { flex: 0 0 33%; background: #fff; color: #141414; border-radius: 12px; padding: 12px 12px; font-size: 19px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .reveal .fw-repo small, .reveal .fw-claude small { display: block; font-size: 11px; font-weight: 600; opacity: 0.72; margin-top: 3px; letter-spacing: 0; }
+  .reveal .fw-outputs { display: flex; gap: 8px; }
+  .reveal .fw-out { flex: 1; background: #141414; color: #fff; border-radius: 10px; padding: 11px 8px; font-size: 14.5px; font-weight: 700; text-align: center; letter-spacing: -0.01em; }
+  .reveal .nav-strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; justify-content: center; padding: 9px 10px; z-index: 7; }
+  .reveal .nav-thumb { flex: 0 0 auto; width: 104px; height: 78px; padding: 0; border: 2px solid rgba(20,20,20,0.3); border-radius: 5px; overflow: hidden; cursor: pointer; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.22); }
+  .reveal .nav-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; max-height: none; margin: 0; }
+  .reveal .nav-thumb:hover { border-color: #141414; transform: translateY(-2px); transition: transform .12s; }
+
+  /* Closing slide — Conclusion (title + small recap + thesis) */
+  .reveal .conc-wrap { position: absolute; inset: 0; box-sizing: border-box; padding: 5.5% 5%; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+  .reveal .conc-title { font-size: 92px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0 0 0.55em; }
+  .reveal .conc-body { display: flex; gap: 6%; flex: 1; min-height: 0; align-items: center; }
+  .reveal .conc-body .fw { position: static; transform: none; right: auto; top: auto; width: auto; flex: 0 0 47%; box-sizing: border-box; }
+  .reveal .conc-thesis { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.8em; border-left: 4px solid var(--ink); padding-left: 1.1em; }
+  .reveal .conc-thesis p { margin: 0; font-size: 29px; font-weight: 600; line-height: 1.32; letter-spacing: -0.015em; }
+  .reveal .fw-intro { font-size: 23px; font-weight: 600; line-height: 1.36; letter-spacing: -0.01em; margin: 0 0 1.5em; max-width: 18em; }
+
+  /* "What We Learned" slide — mirrors the title card grammar */
+  .reveal section.learned { padding: 0; }
+  .reveal .learnwrap { position: relative; width: 100%; height: 920px; text-align: left; }
+  .reveal .learnwrap .lh-title { position: absolute; left: 5%; top: 7%; font-size: 110px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0; }
+  .reveal .learnwrap .lh-points { position: absolute; left: 5%; top: 56%; transform: translateY(-50%); max-width: 42%; margin: 0; text-align: left; }
+  .reveal .lh-points .lh-item { display: grid; grid-template-columns: 1.5em 1fr; column-gap: 0.35em; font-size: 36px; font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; margin: 0 0 0.85em; }
+  .reveal .lh-points .lh-item:last-child { margin-bottom: 0; }
+  .reveal .lh-num { font-size: 0.5em; font-weight: 700; opacity: 0.55; padding-top: 0.5em; }
+  .reveal .learnwrap .lh-photo { position: absolute; right: 0; top: 56%; transform: translateY(-50%); width: 50%; border-radius: 16px 0 0 16px; box-shadow: -10px 0 36px rgba(0,0,0,0.18); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1. TITLE -->
+  <section class="titlecard" data-background-color="#F5820A">
+    <div class="titlewrap">
+      <p class="title">TRASH Talk</p>
+      <p class="lede">A Weekend Exploration of Prishtina's Waste</p>
+      <img class="logo" src="trash-logo-trimmed.png" alt="Trash logo: a crow holding a piece of trash">
+    </div>
+    <aside class="notes">
+      Open warm. Thank FLOSSK and the Hackerspace for hosting. One sentence on who was in the room over the weekend: researchers, app builders, data folks, remote contributors. Set expectation: short talk, mostly things on screen, three points.
+    </aside>
+  </section>
+
+  <!-- 2. TAKEAWAYS -->
+  <section class="learned" data-background-color="#74D6FB">
+    <div class="learnwrap">
+      <p class="lh-title">Takeaways</p>
+      <div class="lh-points">
+        <p class="lh-item"><span class="lh-num">01</span>Understand the complexity of the work that NGOs and public bodies do.</p>
+        <p class="lh-item"><span class="lh-num">02</span>Help us understand and focus on the most relevant issues.</p>
+        <p class="lh-item"><span class="lh-num">03</span>Enable the community to learn and assimilate new knowledge in the future.</p>
+      </div>
+      <img class="lh-photo" src="images/k-hackathon.png" alt="The team working at Prishtina Hackerspace during the hackathon">
+    </div>
+    <aside class="notes">
+      The three takeaways up front, then the rest of the talk elaborates each one. Gesture at the photo: this was the room over the weekend. Keep it brief, this is the agenda slide.
+    </aside>
+  </section>
+
+  <!-- 3. POINT 1 — system map reveal -->
+  <section class="mapslide" data-background-color="#B6F000">
+    <div class="map-stage">
+      <div class="slide-tag">Understand the Complexity</div>
+      <div class="map-crop" role="img" aria-label="Detail of the hand-drawn waste-system map on the whiteboard"></div>
+      <img class="map-full" src="images/k-wall.jpeg" alt="The full hand-drawn waste-system map: dozens of actors and arrows">
+    </div>
+    <aside class="notes">
+      Point 1 — understand the complexity of the work that NGOs and public bodies do.
+      Opens on the cropped detail: looks like a couple of boxes and arrows, manageable. Say something like "we started mapping one piece of how trash works here." After about a second the full map fades in on its own: dozens of actors, money and authority flowing everywhere. "This is the whole thing. Every box is someone's full-time job."
+      The enemy is complexity, not any actor. DO NOT name the Pastrimi-Komuna dispute or specific officials on stage.
+    </aside>
+  </section>
+
+  <!-- 4. POINT 1 — the system map (digital) -->
+  <section class="sysmap" data-background-color="#B6F000">
+    <div class="map-stage">
+      <div class="slide-tag">Understand the Complexity</div>
+      <img class="sysmap-img" src="images/system-map.jpeg" alt="The Pristina waste-system actor map rendered as an interactive node graph">
+      <a class="map-link" href="http://localhost:5180/" target="_blank" rel="noopener">Open the live map &#8599;</a>
+    </div>
+    <aside class="notes">
+      We took the whiteboard and turned it into a working model: 60-odd actors, the money / authority / political / oversight edges between them, current and 2027 horizons, a graph view and a RACI matrix.
+      It is running live in another tab at http://localhost:5180/ — switch to it to demo. Pan the graph, then flip to Matrix. DO NOT toggle "Phantom-A only" on stage; it reads as a blame map. The point is coordination, not blame.
+    </aside>
+  </section>
+
+  <!-- 5. POINT 2 — the crisis timeline -->
+  <section class="sysmap" data-background-color="#74D6FB">
+    <div class="map-stage">
+      <div class="slide-tag">Relevant Issues</div>
+      <img class="sysmap-img" src="images/timeline.png" alt="Interactive timeline of the December 2024 to June 2025 Pristina waste crisis">
+      <a class="map-link" href="https://vibes.diy/vibe/bestboy/pristina-waste-crisis/" target="_blank" rel="noopener">Open the live timeline &#8599;</a>
+    </div>
+    <aside class="notes">
+      Point 2 — help us understand and focus on the most relevant issues.
+      The timeline gives the history: what has already happened and what has already been tried, so effort goes to what is actually relevant now instead of relitigating settled ground. Open the live version (vibes.diy) to scroll it and click an event open.
+    </aside>
+  </section>
+
+  <!-- 6. POINT 2 — Hack The Trash app -->
+  <section class="sysmap" data-background-color="#74D6FB">
+    <div class="map-stage">
+      <div class="slide-tag">Relevant Issues</div>
+      <img class="sysmap-img" src="images/hackthetrash.png" alt="HackTheTrash citizen reporting app — photo-first report screen">
+      <a class="map-link" href="https://hackthetrash.vercel.app" target="_blank" rel="noopener">Open the live app &#8599;</a>
+    </div>
+    <aside class="notes">
+      Still point 2. One photo is a complaint; a thousand photos on a map is a priority list. The public gets one simple action, NGOs and public bodies get a clean, geolocated feed they did not have to build. Open the live app to show /report ("just a photo, everything else is optional") and the public map.
+    </aside>
+  </section>
+
+  <!-- 7. POINT 2 — satellite monitoring console -->
+  <section class="sysmap" data-background-color="#74D6FB">
+    <div class="map-stage">
+      <div class="slide-tag">Relevant Issues</div>
+      <div class="sat-console">
+        <div class="sat-top">
+          <span class="sat-title"><span class="sat-dot"></span>MIRASH LANDFILL &middot; SENTINEL-2 MONITOR</span>
+          <span class="sat-live">&#9679; 2017&ndash;2026 TIME-LAPSE</span>
+        </div>
+        <div class="sat-body">
+          <div class="sat-main">
+            <img id="sat-main-gif" class="sat-gif" src="images/satellite.gif" alt="Sentinel-2 true-colour time-lapse of the Mirash landfill, 2017 to 2026">
+            <div id="sat-caption-text" class="sat-caption">TRUE COLOUR (B4/B3/B2) &middot; MUNI FOCUS &middot; 800 m AOI &middot; 35 MONTHLY FRAMES</div>
+          </div>
+          <div class="sat-side">
+            <div class="sat-side-label">SELECT BAND / VIEW</div>
+            <div class="sat-thumbs">
+              <button class="sat-thumb is-active" data-src="images/satellite.gif" data-cap="TRUE COLOUR (B4/B3/B2) &middot; MUNI FOCUS &middot; 800 m AOI &middot; 35 MONTHLY FRAMES"><img src="images/sat-truecolor.png" alt="True colour view"><span>TRUE</span></button>
+              <button class="sat-thumb" data-src="images/sat-ndvi.gif" data-cap="NDVI &middot; VEGETATION INDEX &middot; MUNI FOCUS &middot; 800 m AOI"><img src="images/sat-ndvi.png" alt="NDVI view"><span>NDVI</span></button>
+              <button class="sat-thumb" data-src="images/sat-bsi.gif" data-cap="BSI &middot; BARE-SOIL INDEX &middot; MUNI FOCUS &middot; 800 m AOI"><img src="images/sat-bsi.png" alt="BSI view"><span>BSI</span></button>
+              <button class="sat-thumb" data-src="images/sat-wide.gif" data-cap="TRUE COLOUR &middot; 2 KM WIDE AOI &middot; 14 FRAMES"><img src="images/sat-wide.png" alt="2 km wide view"><span>2 KM</span></button>
+            </div>
+            <dl class="sat-meta">
+              <div><dt>LAT / LON</dt><dd>42.6666&deg; N &middot; 21.0617&deg; E</dd></div>
+              <div><dt>RESOLUTION</dt><dd>10 m / px</dd></div>
+              <div><dt>REVISIT</dt><dd>5 days</dd></div>
+              <div><dt>SOURCE</dt><dd>ESA Copernicus &middot; $0</dd></div>
+            </dl>
+            <div class="sat-stats">
+              <div class="sat-stat"><b>&minus;77%</b><span>vegetation index<br>in ROI, 2017&rarr;26</span></div>
+              <div class="sat-stat"><b>+72%</b><span>bare-ground<br>area</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      Still point 2 — free measurement that surfaces relevant issues. This is the Mirash landfill from space, true-colour Sentinel-2, one frame per month from 2017 to 2026. Public satellite data, no cost, no API key. Watch the mound grow.
+      Frame it as curiosity, not accusation: a free tool any NGO or public body could run to ask a sharper question about where waste is accumulating. Do NOT present it as catching anyone out.
+    </aside>
+  </section>
+
+  <!-- 8. POINT 3 — the dossier -->
+  <section class="infoslide" data-background-color="#C0C0C0">
+    <div class="map-stage">
+      <div class="slide-tag">Learn and Future Updates</div>
+      <div class="info-wrap">
+        <div class="info-pipe">
+          <div class="info-stage">Many sources<small>reports &middot; law &middot; press &middot; field notes</small></div>
+          <div class="info-arrow">&rarr;</div>
+          <div class="info-stage mid">Claude analyzes &amp; interrogates<small>extract &middot; reconcile &middot; cross-link</small></div>
+          <div class="info-arrow">&rarr;</div>
+          <div class="info-stage">The Dossier<small>14 cross-linked, source-cited files</small></div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><h4>How Trash Works</h4><div class="info-body"><p class="info-desc">The narrative backbone &mdash; who collects, who pays, who decides, and where the political friction lives.</p><p class="info-next"><span>COULD ADD</span> field interviews + neighbourhood-level detail.</p></div><div class="info-tag">OPERATIONAL + POLITICAL</div></div>
+          <div class="info-card"><h4>Timeline</h4><div class="info-body"><p class="info-desc">Every dated event from the first landfill plans through the 2027 law, in one chronology.</p><p class="info-next"><span>COULD ADD</span> live entries as new events happen.</p></div><div class="info-metric"><b>95</b><span>dated events</span></div></div>
+          <div class="info-card"><h4>Numbers</h4><div class="info-body"><p class="info-desc">Tonnages, fees, budgets and rates &mdash; each tied to the source it came from.</p><p class="info-next"><span>COULD ADD</span> monthly figures with auto-generated charts.</p></div><div class="info-metric"><b>115</b><span>data points &middot; 4 series</span></div></div>
+          <div class="info-card"><h4>Law Diff</h4><div class="info-body"><p class="info-desc">Clause-by-clause comparison of the old law and the incoming Integrated Waste law.</p><p class="info-next"><span>COULD ADD</span> track amendments as the law moves.</p></div><div class="info-metric"><b>13</b><span>dimensions</span></div></div>
+          <div class="info-card"><h4>System Map</h4><div class="info-body"><p class="info-desc">The actors and the money, authority and oversight flows between them.</p><p class="info-next"><span>COULD ADD</span> sub-actors + evidence on every edge.</p></div><div class="info-metric"><b>60 / 90</b><span>nodes / edges</span></div></div>
+          <div class="info-card"><h4>Sim Cards</h4><div class="info-body"><p class="info-desc">Each policy lever as a card you can play against the model.</p><p class="info-next"><span>COULD ADD</span> a runnable budget simulation.</p></div><div class="info-metric"><b>21</b><span>levers</span></div></div>
+          <div class="info-card"><h4>Tensions</h4><div class="info-body"><p class="info-desc">Where two sources disagree on a fact &mdash; flagged, not hidden.</p><p class="info-next"><span>COULD ADD</span> resolve open items with primary sources.</p></div><div class="info-tag">CROSS-SOURCE RECONCILED</div></div>
+          <div class="info-card"><h4>Glossary</h4><div class="info-body"><p class="info-desc">Every acronym and named actor in the system, disambiguated.</p><p class="info-next"><span>COULD ADD</span> short bios + org charts for key actors.</p></div><div class="info-metric"><b>~50</b><span>entries</span></div></div>
+        </div>
+        <p class="info-foot">Open &amp; public, MIT-licensed. Every claim cites its source &mdash; and it grows as new reports land.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Point 3 — enable the community to learn and assimilate new knowledge in the future.
+      The dossier is the captured knowledge: 14 cross-linked, source-cited files built by pulling many sources together and using Claude to analyze and interrogate them. Nobody has to start from zero again, and it is built to keep growing.
+    </aside>
+  </section>
+
+  <!-- 9. POINT 3 — enrichment sources -->
+  <section class="infoslide" data-background-color="#C0C0C0">
+    <div class="map-stage">
+      <div class="slide-tag">Learn and Future Updates</div>
+      <div class="info-wrap">
+        <div class="info-pipe">
+          <div class="info-stage">6 raw documents<small>Albanian + English &middot; PDF / DOCX / PPTX</small></div>
+          <div class="info-arrow">&rarr;</div>
+          <div class="info-stage mid">Claude extracts &amp; interrogates<small>read &middot; structure &middot; summarize</small></div>
+          <div class="info-arrow">&rarr;</div>
+          <div class="info-stage">Structured summaries<small>that feed the dossier</small></div>
+        </div>
+        <div class="info-grid cols3">
+          <div class="info-card"><h4>INDEP / KAS</h4><img class="enr-thumb" src="images/enr-indep.png" alt="INDEP/KAS report cover"><div class="info-body"><p class="info-desc">Policy roadmap for moving Kosovo from disposal toward circular value chains.</p></div><div class="info-tag">ALBANIAN &middot; PDF</div></div>
+          <div class="info-card"><h4>DYV&Oacute; &mdash; Plastics</h4><img class="enr-thumb" src="images/enr-dyvo.png" alt="DYVÓ plastics research"><div class="info-body"><p class="info-desc">2023 research on plastic-waste streams and the recycling reality.</p></div><div class="info-tag">DOCX</div></div>
+          <div class="info-card"><h4>GIZ Presentation</h4><img class="enr-thumb" src="images/enr-giz.png" alt="GIZ presentation"><div class="info-body"><p class="info-desc">Donor programme briefing on waste-management support.</p></div><div class="info-tag">PPTX</div></div>
+          <div class="info-card"><h4>PG-CE Outlook</h4><img class="enr-thumb" src="images/enr-pgce.png" alt="PG-CE outlook"><div class="info-body"><p class="info-desc">Programme outlook for the circular-economy transition.</p></div><div class="info-tag">PDF</div></div>
+          <div class="info-card"><h4>Legal Framework</h4><img class="enr-thumb" src="images/enr-legal.png" alt="Legal framework document"><div class="info-body"><p class="info-desc">Assessment of Kosovo's existing waste legal framework.</p></div><div class="info-tag">PDF</div></div>
+          <div class="info-card"><h4>Data &amp; Graphs</h4><img class="enr-thumb" src="images/enr-graphs.png" alt="Data and graphs document"><div class="info-body"><p class="info-desc">Supporting figures behind the headline numbers.</p></div><div class="info-tag">DOCX</div></div>
+        </div>
+        <p class="info-foot">More reports, press, and field data slot in the same way &mdash; re-run the extraction, and the dossier updates.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Still point 3 — the inputs side. Barlli contributed 6 source documents in mixed formats and two languages at the start of the weekend. Claude read, structured, and summarized each one, and those summaries fed the dossier. The method is repeatable: as new reports, press coverage, and our own understanding develop, they go through the same pipeline.
+    </aside>
+  </section>
+
+  <!-- 10. CLOSE — Conclusion: recap + thesis -->
+  <section class="closeslide" data-background-color="#F5820A">
+    <div class="map-stage">
+      <div class="conc-wrap">
+        <p class="conc-title">Conclusion</p>
+        <div class="conc-body">
+          <div class="fw">
+            <p class="fw-intro">The Hackathon Framework can be used for any exploration, and continued alongside any partner organization.</p>
+            <p class="fw-title">Hackathon Framework</p>
+            <div class="fw-sources">
+              <span class="fw-chip">Reports</span>
+              <span class="fw-chip">Law</span>
+              <span class="fw-chip">Press</span>
+              <span class="fw-chip">Field notes</span>
+              <span class="fw-chip">Satellite</span>
+              <span class="fw-chip">Citizen photos</span>
+            </div>
+            <div class="fw-arrow">&darr;</div>
+            <div class="fw-row">
+              <div class="fw-repo">FLOSSK Repo<small>the shared workspace</small></div>
+              <div class="fw-claude">Claude<small>analyze &middot; interrogate</small></div>
+            </div>
+            <div class="fw-arrow">&darr;</div>
+            <div class="fw-box">Shared artifacts<small>dossier &middot; system map &middot; data &middot; monitoring</small></div>
+            <div class="fw-arrow">&darr;</div>
+            <div class="fw-outputs">
+              <div class="fw-out">Apps</div>
+              <div class="fw-out">Interactive sites</div>
+              <div class="fw-out">Other projects</div>
+            </div>
+            <p class="fw-foot">Point the repo at any issue &mdash; the engine stays the same.</p>
+          </div>
+          <div class="conc-thesis">
+            <p>The open source community is at its best working with public information, alongside partners who are open to making their data public.</p>
+            <p>The best short-term hackathon projects are shaped like citizen journalism, technical proofs of concept, and frameworks that make information and analysis open to everyone.</p>
+            <p>Longer-term projects with aligned partners can be scoped from that initial work, with hackathon participants continuing alongside or in an advisory role. Ideally the work continues in some form.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      The whole slide lands at once — framework on the left, thesis on the right.
+      The honest close: open source is at its best with public information and partners who want to share it. What we built this weekend is the right shape for that — citizen journalism, proof of concept, technical advisory and exploration. But explored-and-presented is not the same as maintained. The best long-term implementation needs funded, staffed partners and agencies to carry it. Invite contributions, open for questions.
+    </aside>
+  </section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 960,
+    margin: 0,
+    center: true,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    controls: true,
+    progress: true,
+    plugins: [ RevealNotes ]
+  });
+
+  function updateSlideNumber() {
+    var sn = document.querySelector('.slide-number');
+    var cur = Reveal.getCurrentSlide();
+    if (sn && cur) sn.classList.toggle('hide-num', cur.classList.contains('titlecard') || cur.classList.contains('closeslide'));
+  }
+  Reveal.on('ready', updateSlideNumber);
+  Reveal.on('slidechanged', updateSlideNumber);
+
+  document.querySelectorAll('.nav-thumb').forEach(function (b) {
+    b.addEventListener('click', function () { Reveal.slide(parseInt(b.getAttribute('data-goto'), 10)); });
+  });
+
+  // Number-key shortcuts: 1-9 jump to slides 1-9, 0 jumps to slide 10
+  Reveal.configure({ keyboard: {
+    49: function () { Reveal.slide(0); },
+    50: function () { Reveal.slide(1); },
+    51: function () { Reveal.slide(2); },
+    52: function () { Reveal.slide(3); },
+    53: function () { Reveal.slide(4); },
+    54: function () { Reveal.slide(5); },
+    55: function () { Reveal.slide(6); },
+    56: function () { Reveal.slide(7); },
+    57: function () { Reveal.slide(8); },
+    48: function () { Reveal.slide(9); }
+  } });
+
+  document.querySelectorAll('.sat-thumb').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var main = document.getElementById('sat-main-gif');
+      var cap = document.getElementById('sat-caption-text');
+      if (main) { main.src = btn.getAttribute('data-src'); }
+      if (cap) { cap.textContent = btn.getAttribute('data-cap'); }
+      document.querySelectorAll('.sat-thumb').forEach(function (x) { x.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+    });
+  });
+</script>
+</body>
+</html>
